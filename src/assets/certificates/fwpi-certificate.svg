@@ -1,0 +1,48 @@
+<svg width="1400" height="990" viewBox="0 0 1400 990" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">FWPI recognition certificate</title>
+  <desc id="desc">A premium landscape certificate for FWPI recognition with ivory paper, emerald accents, gold seal and official signature details.</desc>
+  <defs>
+    <linearGradient id="paper" x1="58" y1="64" x2="1342" y2="926" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="0.48" stop-color="#F6F0E2"/>
+      <stop offset="1" stop-color="#FEFAF0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="104" y1="92" x2="1296" y2="898" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B5416"/>
+      <stop offset="0.24" stop-color="#DFBE60"/>
+      <stop offset="0.55" stop-color="#FFF1B7"/>
+      <stop offset="0.8" stop-color="#B98427"/>
+      <stop offset="1" stop-color="#5E3D10"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="990" fill="#0E1412"/>
+  <rect x="58" y="54" width="1284" height="882" rx="20" fill="url(#paper)" filter="url(#shadow)"/>
+  <rect x="91" y="87" width="1218" height="816" rx="13" stroke="url(#gold)" stroke-width="7"/>
+  <rect x="120" y="116" width="1160" height="758" rx="9" stroke="#0F4A3E" stroke-width="3"/>
+  <path d="M162 180C324 112 421 184 530 148C622 118 681 82 782 132C898 190 1003 106 1218 176" stroke="#0F4A3E" stroke-opacity="0.12" stroke-width="28"/>
+  <path d="M162 811C326 724 460 822 587 768C694 723 757 694 876 760C992 826 1088 720 1218 804" stroke="#D4AF37" stroke-opacity="0.14" stroke-width="22"/>
+  <text x="700" y="196" text-anchor="middle" fill="#0F4A3E" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="800" letter-spacing="9">FEDERATION OF WELLNESS PROFESSIONAL INSTRUCTORS</text>
+  <text x="700" y="294" text-anchor="middle" fill="#B2872D" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="10">CERTIFICATE OF PROFESSIONAL RECOGNITION</text>
+  <text x="700" y="412" text-anchor="middle" fill="#111827" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="700">FWPI Membership</text>
+  <text x="700" y="484" text-anchor="middle" fill="#25332F" font-family="Georgia, 'Times New Roman', serif" font-size="39">Awarded to CNES Fitness Professionals</text>
+  <text x="700" y="553" text-anchor="middle" fill="#5E675F" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="1.1">Recognizing excellence in coaching, ethics, education and wellness leadership</text>
+  <g transform="translate(592 602)">
+    <circle cx="108" cy="108" r="90" fill="#0F4A3E"/>
+    <circle cx="108" cy="108" r="72" stroke="url(#gold)" stroke-width="8"/>
+    <text x="108" y="98" text-anchor="middle" fill="#F9E8A4" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" letter-spacing="3">FWPI</text>
+    <text x="108" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">MEMBER</text>
+  </g>
+  <g fill="#1C322D" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="1">
+    <text x="216" y="750">Professional Track: Personal Training</text>
+    <text x="216" y="787">Recognition Level: International Member</text>
+    <text x="908" y="750">Portfolio: Mini Website &amp; ID</text>
+    <text x="908" y="787">Credential Standing: Verified</text>
+  </g>
+  <path d="M226 842H512" stroke="#7A6121" stroke-width="2"/>
+  <path d="M888 842H1174" stroke="#7A6121" stroke-width="2"/>
+  <text x="369" y="872" text-anchor="middle" fill="#354540" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="2">FWPI AUTHORITY</text>
+  <text x="1031" y="872" text-anchor="middle" fill="#354540" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="2">CNES REGISTRAR</text>
+</svg>
