@@ -21,7 +21,7 @@ const AnimatedGradientText = ({
 
   return (
     <motion.span
-      className={cn('luxury-gradient-reveal gold-shimmer relative inline-block overflow-hidden bg-[length:240%_auto] align-baseline will-change-transform', gradientClassName, className)}
+      className={cn('luxury-gradient-reveal gold-shimmer relative inline-block overflow-hidden bg-[length:240%_auto] align-text-bottom will-change-transform', gradientClassName, className)}
       initial={initialState}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', backgroundPosition: '100% 50%' }}
       viewport={{ once, amount: 0.72 }}
