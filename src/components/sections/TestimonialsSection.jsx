@@ -12,31 +12,31 @@ import 'swiper/css/effect-coverflow';
 const testimonials = [
   {
     id: 1,
-    name: "Sarah Jenkins",
-    role: "Elite Online Coach",
+    name: "Sadhana Singh",
+    role: "CNES-CPT Graduate",
     image: "https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-    quote: "CNES completely changed my trajectory. I went from struggling at a commercial gym to running a 6-figure online coaching business within 8 months of getting certified."
+    quote: "I'm Sadhana Singh, and I recently completed my Certificate in Personal Training from CNES. It was a wonderful experience—the course was informative, practical, and delivered with a high level of professionalism. The trainers and team were very supportive throughout."
   },
   {
     id: 2,
-    name: "Marcus Thorne",
-    role: "Head Strength Coach",
+    name: "Aparna",
+    role: "Indore",
     image: "https://images.unsplash.com/photo-1567598508481-65985588e295?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-    quote: "The depth of biomechanics and programming in this course is unmatched. It feels like a university master's degree but practical for the gym floor."
+    quote: "I am Aparna from Indore and recently completed my Fitness Trainer Course. The course was very well-structured, practical, and full of valuable knowledge. Team support was excellent."
   },
   {
     id: 3,
-    name: "Elena Rodriguez",
-    role: "Fitness Studio Owner",
+    name: "CNES-CPT Student",
+    role: "Personal Training Graduate",
     image: "https://images.unsplash.com/photo-1548690312-e3b507d8c110?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-    quote: "I only hire CNES certified trainers now. The business and sales modules ensure my staff actually knows how to acquire and retain high-paying clients."
+    quote: "Joining CNES for the CPT course was one of the best decisions I’ve made. The way Babul Sir explains everything—it just clicks. It wasn’t about passing; it was about truly understanding fitness."
   },
   {
     id: 4,
-    name: "David Kim",
-    role: "Celebrity Trainer",
+    name: "Deepanshu",
+    role: "Personal Trainer Course Graduate",
     image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
-    quote: "The gold standard is an understatement. The knowledge I gained here gave me the confidence to double my rates and work with A-list clients."
+    quote: "Hey, my name is Deepanshu. I completed my Personal Trainer course from CNES and it was an amazing experience. The course structure and guidance were very helpful."
   }
 ];
 

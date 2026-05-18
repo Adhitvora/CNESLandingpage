@@ -20,13 +20,15 @@ import speflLogo from '../../assets/Logo/Sport and Fitness.webp';
 import europeActiveLogo from '../../assets/Logo/european Active.webp';
 import europeActiveStandardsLogo from '../../assets/Logo/european standards europe active.webp';
 import aceLogo from '../../assets/Logo/ACE-Logo.png';
+import fwpiLogo from '../../assets/Logo/FWPI-logo.png';
 import EnrollmentCTASection from './EnrollmentCTASectioncol';
+import { fa } from 'zod/v4/locales';
 
 const offerItems = [
   {
-    title: 'Course Access',
+    title: 'CNES CPT',
     label: 'Complete curriculum',
-    description: 'Structured personal trainer education with guided modules and assessment prep.',
+    description: 'Structured personal trainer education with research-based learning, guided modules, and assessment prep.',
     icon: <GraduationCap className="h-5 w-5" />,
     logo: cnesLogo,
     logoClassName: 'max-h-7 max-w-[92px]'
@@ -41,18 +43,9 @@ const offerItems = [
     lightPlate: true
   },
   {
-    title: 'CPR/AED Certification',
-    label: 'Safety credential',
-    description: 'A client-safety signal that strengthens your trainer profile from day one.',
-    icon: <HeartPulse className="h-5 w-5" />,
-    logo: CPRAEDLogo,
-    logoClassName: 'max-h-12 max-w-[116px]',
-    lightPlate: true
-  },
-  {
     title: 'Government Certification',
     label: 'SPEFL-SC aligned',
-    description: 'Adds recognized credibility for candidates building a career in India.',
+    description: 'Earn an Additional Government-recognized Certification Level 4 General Fitness Trainer by SPEFL-SC, adding strong credibility in the Indian fitness industry.',
     icon: <ShieldCheck className="h-5 w-5" />,
     logo: speflLogo,
     logoClassName: 'max-h-10 max-w-[126px]',
@@ -61,20 +54,38 @@ const offerItems = [
   {
     title: 'ACE Approved Course',
     label: 'Global education value',
-    description: 'A premium international learning signal included in the package.',
+    description: 'Boost your Global Profile with an internationally Recognized CNES Ace-Approved PT Essentials Certification included at no extra cost.',
     icon: <Sparkles className="h-5 w-5" />,
     logo: aceLogo,
     logoClassName: 'max-h-7 max-w-[86px]',
     lightPlate: true
   },
   {
+    title: 'FWPI Membership',
+    label: 'Professional identity',
+    description: 'FWPI Membership supports your professional presence with membership credibility and trainer identity value.',
+    icon: <Infinity className="h-5 w-5" />,
+    logo: fwpiLogo,
+    logoClassName: 'max-h-7 max-w-[92px]',
+    lightPlate:false
+  },
+  {
+    title: 'CPR AED',
+    label: 'Safety credential',
+    description: 'A client-safety signal that strengthens your trainer profile from day one.',
+    icon: <HeartPulse className="h-5 w-5" />,
+    logo: CPRAEDLogo,
+    logoClassName: 'max-h-12 max-w-[116px]',
+    lightPlate: true
+  },
+  /*{
     title: 'Free Recertification',
     label: 'Long-term value',
-    description: 'Protect your credential value with first renewal support included.',
+    description: 'Your CNES-CPT certification remains valid for 2 years, with your first recertification absolutely free.',
     icon: <Infinity className="h-5 w-5" />,
     logo: cnesLogo,
     logoClassName: 'max-h-7 max-w-[92px]'
-  },
+  },*/
   {
     title: 'Digital Textbook',
     label: 'Study-ready resource',
@@ -212,7 +223,7 @@ const OfferStackSection = () => {
               </div>
                   <EnrollmentCTASection/>
               <div className="mt-auto">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-light/72">Credential ecosystem</p>
+                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-light/72">Accreditation & Affiliations</p>
                 <div className="grid grid-cols-2 gap-3">
                   {logoStrip.map((logo) => (
                     <div key={logo.alt} className="flex min-h-[78px] items-center justify-center rounded-xl border border-primary/14 bg-white px-4 py-3 shadow-[0_14px_34px_rgba(2,8,18,0.22)]">

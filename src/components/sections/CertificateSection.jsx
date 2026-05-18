@@ -2,97 +2,72 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BadgeCheck, BriefcaseBusiness, ChevronLeft, ChevronRight, Globe, ShieldCheck, Star, Award, MapPin, X } from 'lucide-react';
 import AnimatedGradientText from '../ui/AnimatedGradientText';
-import cnesCertificate from '../../assets/certificates/WhatsApp Image 2026-05-11 at 09.17.12.jpeg';
-import europeActiveCertificate from '../../assets/certificates/WhatsApp Image 2026-05-11 at 09.17.11.jpeg';
-import erepsCertificate from '../../assets/certificates/ereps-certificate.svg';
-import speflCertificate from '../../assets/certificates/spefl-certificate.svg';
-import fwpiCertificate from '../../assets/certificates/fwpi-certificate.svg';
-import erepsLogo from '../../assets/Logo/EREPS-logo-fc.png';
-import speflLogo from '../../assets/Logo/Sport and Fitness.png';
-import aceLogo from '../../assets/Logo/ACE-Logo.png';
-import fwpiLogo from '../../assets/Logo/FWPI-logo.png';
-import cprAedImage from '../../assets/Logo/CPRAED.jpg';
+import cnesCertificate from '../../assets/certificates/cnes-cpt.jpg';
+import erepsCertificate from '../../assets/certificates/ereps-certificate.jpeg';
+import speflCertificate from '../../assets/certificates/NSQF Level 4 General Fitness Trainer Sample certificate.jpg';
+import aceCertificate from '../../assets/certificates/ace-pt.jpeg';
+import cprAedCertificate from '../../assets/certificates/cpr-aed.png';
+import fwpiCertificate from '../../assets/certificates/fwpi-membership-certificate.svg';
 
 const certificateSlides = [
   {
     id: 'cnes-cpt',
-    name: 'CNES-CPT Official Certificate',
+    name: 'CNES CPT',
     shortName: 'CNES-CPT',
     image: cnesCertificate,
-    description: 'Your official personal trainer credential with EREPS and EuropeActive recognition displayed on the certificate.'
+    description: 'Your official CNES-CPT credential for professional personal trainer recognition.'
   },
   {
     id: 'ereps-membership',
-    name: 'EREPS Membership Credential',
+    name: 'EREPS Membership',
     shortName: 'EREPS',
     image: erepsCertificate,
     description: 'Professional membership recognition for trainers pursuing international mobility and registry credibility.'
   },
   {
-    id: 'ace-approved',
-    name: 'ACE Approved Certificate',
+    id: 'government-certification',
+    name: 'Government Certification',
+    shortName: 'SPEFL-SC',
+    image: speflCertificate,
+    description: 'Government-recognized Level 4 General Fitness Trainer certification by SPEFL-SC.'
+  },
+  {
+    id: 'ace-approved-pt-essentials',
+    name: 'ACE Approved PT Essentials',
     shortName: 'ACE',
-    image: aceLogo,
-    description: 'ACE-approved education signal supporting a stronger international continuing education profile.'
+    image: aceCertificate,
+    description: 'ACE-approved PT Essentials certification included to strengthen your global profile.'
   },
   {
     id: 'fwpi-membership',
-    name: 'FWPI Membership Credential',
+    name: 'FWPI Membership Certificate',
     shortName: 'FWPI',
     image: fwpiCertificate,
     description: 'Professional membership credential designed to support your trainer identity and career presence.'
   },
   {
     id: 'cpr-aed',
-    name: 'CPR/AED Certification',
+    name: 'CPR AED',
     shortName: 'CPR/AED',
-    image: cprAedImage,
+    image: cprAedCertificate,
     description: 'Emergency-readiness credential included to strengthen client safety and professional trust.'
-  },
-  {
-    id: 'spefl-government',
-    name: 'SPEFL-SC Government Recognition',
-    shortName: 'SPEFL-SC',
-    image: speflCertificate,
-    description: 'Government-recognized sector skill credibility for structured sports and fitness education.'
   }
 ].filter((slide) => slide.image);
 
 const accreditationSlides = [
   {
     id: 'ereps-accredited',
-    name: 'EREPS Accredited',
+    name: 'EREPS Certificate',
     shortName: 'EREPS',
-    image: erepsLogo,
-    description: 'European Register of Exercise Professionals affiliation supporting global trainer recognition.'
+    image: erepsCertificate,
+    description: 'European Register of Exercise Professionals certificate supporting global trainer recognition.'
   },
   {
-    id: 'europeactive-recognition',
-    name: 'EuropeActive Recognition',
-    shortName: 'EuropeActive',
-    image: europeActiveCertificate,
-    description: 'International standards alignment powering CNES education quality and professional credibility.'
-  },
-  {
-    id: 'spefl-affiliation',
-    name: 'SPEFL-SC Affiliation',
+    id: 'skill-certificate',
+    name: 'Skill Certificate',
     shortName: 'SPEFL-SC',
-    image: speflLogo,
-    description: 'Sector skill council affiliation adding recognized credibility in the Indian fitness industry.'
-  },
-  {
-    id: 'ace-curriculum',
-    name: 'ACE Approved Curriculum',
-    shortName: 'ACE',
-    image: aceLogo,
-    description: 'ACE-approved curriculum value included to strengthen international education positioning.'
-  },
-  {
-    id: 'fwpi-recognition',
-    name: 'FWPI Recognition',
-    shortName: 'FWPI',
-    image: fwpiLogo,
-    description: 'Fitness and wellness professional recognition supporting your broader professional identity.'
+    image: speflCertificate,
+    description: 'SPEFL Skill Council certificate adding recognized credibility in the Indian fitness industry.'
   }
 ].filter((slide) => slide.image);
 
@@ -502,16 +477,15 @@ const CertificateSection = () => {
             title="Certificates You'll Receive"
             subtitle="Professional credentials and memberships included with your CNES-CPT journey."
             slides={certificateSlides}
-            intervalMs={4000}
+            intervalMs={5000}
             onPreview={setPreviewCertificate}
           />
 
           <CertificateSlider
-            title="CNES Recognition & Accreditations"
+            title="Accreditation & Affiliations"
             subtitle="Accredited by trusted global organizations that define excellence in fitness education."
             slides={accreditationSlides}
             intervalMs={5000}
-            initialDelayMs={1800}
             onPreview={setPreviewCertificate}
           />
         </motion.div>

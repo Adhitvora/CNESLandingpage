@@ -2,29 +2,41 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
-import { Infinity, Briefcase, RefreshCw, BookOpen, HeartPulse,Brain,TrendingUp, ShieldCheck, Star, Award, Globe, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Infinity, Briefcase, RefreshCw, BookOpen, HeartPulse, ShieldCheck, Star, Award, Globe, ArrowRight, CheckCircle2 } from 'lucide-react';
 import cnesLogo from '../../assets/Logo.png';
 import erepsLogo from '../../assets/Logo/EREPS-logo-fc.png';
 import speflLogo from '../../assets/Logo/Sport and Fitness.webp';
+import sportFitnessLogo from '../../assets/Logo/Sport and Fitness.webp';
 import europeActiveLogo from '../../assets/Logo/european Active.webp';
 import europeActiveStandardsLogo from '../../assets/Logo/european standards europe active.webp';
 import AnimatedGradientText from '../ui/AnimatedGradientText';
 import fwpilogo from '../../assets/Logo/FWPI-logo.png';
 import acelogo from '../../assets/Logo/ACE-Logo.png';
+import cprAedLogo from '../../assets/Logo/CPRAED.jpg';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+const newsLogoContext = require.context('../../assets/News', false, /\.(png|jpe?g|webp|svg|avif)$/);
+const newsLogos = newsLogoContext.keys().map((key) => ({
+  src: newsLogoContext(key),
+  filename: key.replace('./', '')
+})).sort((a, b) => a.filename.localeCompare(b.filename));
+
+const usesWhiteLogoSurface = (filename) => (
+  ['business', 'cropped', 'india', 'zee', 'euro', 'ereps'].some((item) => filename.toLowerCase().includes(item))
+);
+
 const benefits = [
   {
     icon: <Briefcase className="w-8 h-8 text-primary" />,
-    title: "Job Assurance Guarantee",
-    short: "Secure Your Career",
-    description: "Start your career with confidence. We provide job placement support with guaranteed opportunities for eligible candidates across India.",
-    bullets: ["100% Placement Assistance", "Top Gym Partners", "Career Mentorship"],
-    frontBullets: ["Placement Desk", "Interview Support"],
-    metric: "100%",
-    proof: "Career-backed pathway",
+    title: "CNES CPT",
+    short: "Research-Based Education",
+    description: "Build your personal trainer career with a structured CNES-CPT certification designed around research-based education and practical coaching skills.",
+    bullets: ["Research-Based Education", "Practical Coaching", "Career Foundation"],
+    frontBullets: ["Research-Based Education", "Practical Skills"],
+    metric: "CPT",
+    proof: "Professional certification",
     brand: {
       logo: cnesLogo,
       name: "CNES",
@@ -51,11 +63,12 @@ const benefits = [
   },
   {
     icon: <Award className="w-8 h-8 text-primary" />,
-    title: "Government Certified",
+    title: "Government Certification",
     short: "SPEFL-SC Endorsement",
-    description: "Earn an additional government-recognized certification by SPEFL-SC, adding strong credibility in the Indian fitness industry.",
-    bullets: ["Govt. Verification", "Enhanced Credibility", "Exclusive Advantage"],
-    frontBullets: ["Sector Skill Council", "India Credibility"],
+    description: "Earn an Additional Government-recognized Certification Level 4 General Fitness Trainer by SPEFL-SC, adding strong credibility in the Indian fitness industry.",
+    frontDescription: "Government-recognized Certification Level 4 General Fitness Trainer",
+    bullets: ["Recognized by World Skills Council", "Lifetime Valid Certificate", "Level 4 General Fitness Trainer"],
+    frontBullets: ["Recognized by World Skills Council", "Lifetime Valid Certificate"],
     metric: "Govt.",
     proof: "Skill council alignment",
     brand: {
@@ -67,70 +80,10 @@ const benefits = [
     isPrimary: true
   },
   {
-    icon: <Infinity className="w-8 h-8 text-primary" />,
-    title: "Unlimited Retakes",
-    short: "Pass Guarantee",
-    description: "We stand behind your success. Get unlimited exam retakes after course completion, ensuring you pass without extra fees.",
-    bullets: ["No Hidden Exam Fees", "Stress-Free Testing", "Focus on Learning"],
-    frontBullets: ["No Extra Exam Fee", "Pass Support"],
-    metric: "Unlimited",
-    proof: "Student-first assessment",
-    brand: {
-      logo: cnesLogo,
-      name: "CNES",
-      className: "max-h-7 max-w-[84px] opacity-95"
-    }
-  },
-  {
-    icon: <RefreshCw className="w-8 h-8 text-primary" />,
-    title: "Free Recertification",
-    short: "Stay Ahead. For Free.",
-    description: "Your certification remains valid for 4 years, with your first recertification absolutely free.",
-    bullets: ["4-Year Validity", "1st Renewal Free", "Save Money"],
-    frontBullets: ["4-Year Validity", "First Renewal Free"],
-    metric: "4 Yr",
-    proof: "Long-term credential value",
-    brand: {
-      logo: cnesLogo,
-      name: "CNES",
-      className: "max-h-7 max-w-[84px] opacity-95"
-    }
-  },
-  {
-    icon: <BookOpen className="w-8 h-8 text-primary" />,
-    title: "Free Digital Textbook",
-    short: "Science-Based Curriculum",
-    description: "Get instant access to our complete course textbook in PDF format, with no additional charges and no hidden costs.",
-    bullets: ["Lifetime Access", "Comprehensive Content", "Always Updated"],
-    frontBullets: ["PDF Textbook", "Updated Learning"],
-    metric: "Free",
-    proof: "Study-ready resources",
-    brand: {
-      logo: cnesLogo,
-      name: "CNES",
-      className: "max-h-7 max-w-[84px] opacity-95"
-    }
-  },
-  {
-    icon: <HeartPulse className="w-8 h-8 text-primary" />,
-    title: "Free CPR/AED Cert",
-    short: "Save Lives",
-    description: "Enhance your professional credibility with a complimentary online CPR/AED certification, a must-have for every trainer.",
-    bullets: ["Essential Skill", "Boosts Resume", "Online Delivery"],
-    frontBullets: ["Emergency Ready", "Resume Booster"],
-    metric: "CPR",
-    proof: "Client safety signal",
-    brand: {
-      logo: cnesLogo,
-      name: "CNES",
-      className: "max-h-7 max-w-[84px] opacity-95"
-    }
-  },
-  {
     icon: <Star className="w-8 h-8 text-primary" />,
-    title: "ACE Approved Cert",
+    title: "ACE Approved Course",
     short: "Global Standard",
-    description: "Boost your global profile with an internationally recognized ACE-approved certification included at no extra cost.",
+    description: "Boost your Global Profile with an internationally Recognized CNES Ace-Approved PT Essentials Certification included at no extra cost.",
     bullets: ["Global Prestige", "CEU Credits", "Industry Standard"],
     frontBullets: ["CEU Advantage", "Global Standard"],
     metric: "ACE",
@@ -148,13 +101,75 @@ const benefits = [
     title: "FWPI Membership",
     short: "Professional Identity",
     description: "Get your membership certificate, personal mini website and professional ID card, enhancing your professional presence.",
-    bullets: ["Mini Website", "Professional ID Card", "Networking"],
-    frontBullets: ["Mini Website", "Professional ID"],
+    bullets: ["FWPI Membership", "Mini Website", "Professional ID Card"],
+    frontBullets: ["FWPI Membership", "Professional ID"],
     metric: "FWPI",
     proof: "Professional identity layer",
     brand: {
       logo: fwpilogo,
       name: "FWPI",
+      className: "max-h-7 max-w-[84px] opacity-95",
+      lightPlate: false
+    }
+  },
+  {
+    icon: <HeartPulse className="w-8 h-8 text-primary" />,
+    title: "CPR AED",
+    short: "Save Lives",
+    description: "Enhance your professional credibility with a complimentary CPR AED certification, a must-have for every trainer.",
+    bullets: ["Essential Skill", "Boosts Resume", "Client Safety"],
+    frontBullets: ["Emergency Ready", "Resume Booster"],
+    metric: "CPR",
+    proof: "Client safety signal",
+    brand: {
+      logo: cprAedLogo,
+      name: "CPR AED",
+      className: "max-h-9 max-w-[104px] opacity-95",
+      lightPlate: true
+    }
+  },
+  {
+    icon: <Infinity className="w-8 h-8 text-primary" />,
+    title: "Unlimited Retakes",
+    short: "Pass Guarantee",
+    description: "We Stand Behind Your Success. Get Unlimited CNES-CPT Exam Retakes After Course Completion, ensuring you Pass Without Extra Fees.",
+    bullets: ["No Hidden Exam Fees", "Stress-Free Testing", "Focus on Learning"],
+    frontBullets: ["No Extra Exam Fee", "Pass Support"],
+    metric: "Unlimited",
+    proof: "Student-first assessment",
+    brand: {
+      logo: cnesLogo,
+      name: "CNES",
+      className: "max-h-7 max-w-[84px] opacity-95"
+    }
+  },
+  {
+    icon: <RefreshCw className="w-8 h-8 text-primary" />,
+    title: "Free Recertification",
+    short: "Stay Ahead. For Free.",
+    description: "Your CNES-CPT certification remains valid for 2 years, with your first recertification absolutely free.",
+    bullets: ["2 Years Validity", "First Renewal Free", "Save Money"],
+    frontBullets: ["2 Years Validity"],
+    metric: "2 Yr",
+    proof: "Long-term credential value",
+    brand: {
+      logo: cnesLogo,
+      name: "CNES",
+      className: "max-h-7 max-w-[84px] opacity-95"
+    }
+  },
+  {
+    icon: <BookOpen className="w-8 h-8 text-primary" />,
+    title: "Free Digital Textbook",
+    short: "Research-Based Education",
+    description: "Get instant access to our complete course textbook in PDF format, with no additional charges and no hidden costs.",
+    bullets: ["Lifetime Access", "Comprehensive Content", "Always Updated"],
+    frontBullets: ["PDF Textbook", "Updated Learning"],
+    metric: "Free",
+    proof: "Study-ready resources",
+    brand: {
+      logo: cnesLogo,
+      name: "CNES",
       className: "max-h-7 max-w-[84px] opacity-95"
     }
   }
@@ -162,11 +177,18 @@ const benefits = [
 
 const accreditationLogos = [
   {
-    name: 'CNES',
-    src: cnesLogo,
-    alt: 'CNES logo',
-    theme: 'dark',
-    className: 'max-h-[72%] max-w-[80%]'
+    name: 'ACE',
+    src: acelogo,
+    alt: 'ACE logo',
+    theme: 'light',
+    className: 'max-h-[68%] max-w-[78%]'
+  },
+  {
+    name: 'CPR AED',
+    src: cprAedLogo,
+    alt: 'CPR AED logo',
+    theme: 'light',
+    className: 'max-h-[76%] max-w-[84%]'
   },
   {
     name: 'EREPS',
@@ -190,25 +212,18 @@ const accreditationLogos = [
     className: 'max-h-[72%] max-w-[84%]'
   },
   {
-    name: 'SPEFL-SC',
-    src: speflLogo,
-    alt: 'SPEFL-SC logo',
-    theme: 'light',
-    className: 'max-h-[78%] max-w-[86%]'
-  },
-  {
-    name: 'ACE',
-    src: acelogo,
-    alt: 'ACE logo',
-    theme: 'light',
-    className: 'max-h-[68%] max-w-[78%]'
-  },
-  {
     name: 'FWPI',
     src: fwpilogo,
     alt: 'FWPI logo',
     theme: 'dark',
     className: 'max-h-[68%] max-w-[78%]'
+  },
+  {
+    name: 'Sport and Fitness',
+    src: sportFitnessLogo,
+    alt: 'Sport and Fitness logo',
+    theme: 'light',
+    className: 'max-h-[78%] max-w-[86%]'
   }
 ];
 
@@ -233,9 +248,10 @@ const logoSurfaceThemes = {
 const FlipCard = ({ benefit }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const frontBullets = benefit.frontBullets || benefit.bullets.slice(0, 2);
-  const supportText = benefit.description.length > 112
-    ? `${benefit.description.slice(0, 112).trim()}...`
-    : benefit.description;
+  const frontDescription = benefit.frontDescription || benefit.description;
+  const supportText = frontDescription.length > 112
+    ? `${frontDescription.slice(0, 112).trim()}...`
+    : frontDescription;
 
   return (
     <div 
@@ -422,11 +438,11 @@ const FeaturesSection = () => {
                 <AnimatedGradientText>CNES-CPT?</AnimatedGradientText>
               </h2>
               <p className="text-gray-400 text-base md:text-lg xl:text-xl leading-relaxed mb-7 lg:mb-8 max-w-lg">
-                With CNES, you don't just get certified. You get guaranteed support, global recognition, and unmatched benefits that no other program dares to offer.
+               With CNES, you don’t just get certified — you gain guaranteed support, global recognition, and exclusive benefits that truly stand out. <span className='text-gray-300 font-medium'>As India’s fastest-growing fitness academy,</span> CNES is shaping successful fitness careers beyond certification.
               </p>
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                {['Global Recognition', 'Science-Based Ed.', 'Career Growth', 'Industry Trusted'].map((tag, i) => (
+                {['Global Recognition', 'Research-Based Education', 'Career Growth', 'Industry Trusted'].map((tag, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-primary" />
                     <span className="text-white text-xs font-medium tracking-[0.06em]">{tag}</span>
@@ -488,57 +504,22 @@ const FeaturesSection = () => {
           <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10"></div>
           <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10"></div>
           
-          <div className="flex w-[200%] gap-4 sm:gap-8 animate-[scroll_20s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
-            {[...Array(3)].map((_, j) => (
-              <div key={j} className="flex gap-8 items-center min-w-full justify-around">
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Star className="w-5 h-5 text-primary fill-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">More Value</span>
+          <div className="overflow-hidden relative py-4">
+            <div className="flex w-max gap-6 animate-[scroll_28s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+              {[...newsLogos, ...newsLogos].map((logo, index) => (
+                <div
+                  key={`${logo.filename}-${index}`}
+                  className={`h-[72px] w-[120px] shrink-0 rounded-full border border-primary/16 shadow-[0_12px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl flex items-center justify-center p-4 sm:w-[180px] ${usesWhiteLogoSurface(logo.filename) ? 'bg-white' : 'bg-surface'}`}
+                >
+                  <img
+                    src={logo.src}
+                    alt=""
+                    aria-hidden="true"
+                    className="object-contain max-h-[42px] max-w-[120px] transition-all duration-500 hover:scale-105"
+                  />
                 </div>
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">More Credibility</span>
-                </div>
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Award className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">Zero Compromise</span>
-                </div>
-
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Globe className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">Global Recognition</span>
-                </div>
-
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Brain className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">Science-Based</span>
-                </div>
-
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">Career Growth</span>
-                </div>
-
-                <div className="flex items-center gap-3 sm:gap-4 bg-surface border border-primary/16 px-5 sm:px-8 py-3 sm:py-4 rounded-full shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <ShieldCheck className="w-5 h-5 text-primary" />
-                  </div>
-                  <span className="text-white font-semibold tracking-[0.08em] text-sm whitespace-nowrap">Industry Trusted</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 

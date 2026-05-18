@@ -3,6 +3,16 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import AnimatedGradientText from '../ui/AnimatedGradientText';
 
+const placementPartnerContext = require.context('../../assets/Placement_Partner', false, /\.(png|jpe?g|webp|svg|avif)$/);
+const placementPartners = placementPartnerContext.keys().map((key) => ({
+  src: placementPartnerContext(key),
+  filename: key.replace('./', '')
+})).sort((a, b) => a.filename.localeCompare(b.filename));
+
+const usesDarkPartnerSurface = (filename) => (
+  ['white', 'light', 'abc'].some((item) => filename.toLowerCase().includes(item))
+);
+
 const careers = [
   {
     title: "Personal Trainer",
@@ -80,6 +90,24 @@ const CareerSection = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="overflow-hidden relative mt-10 sm:mt-14 lg:mt-16">
+          <div className="flex w-max gap-4 md:gap-5 lg:gap-6 animate-[scroll_35s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[...placementPartners, ...placementPartners].map((partner, index) => (
+              <div
+                key={`${partner.filename}-${index}`}
+                className={`w-[170px] h-[80px] shrink-0 rounded-2xl border border-primary/16 backdrop-blur-xl flex items-center justify-center p-4 ${usesDarkPartnerSurface(partner.filename) ? 'bg-surface/90' : 'bg-white'}`}
+              >
+                <img
+                  src={partner.src}
+                  alt=""
+                  aria-hidden="true"
+                  className="object-contain max-h-[44px] transition-all duration-500 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
