@@ -17,6 +17,20 @@ const formSchema = z.object({
   message: z.string().optional(),
 });
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || '';
+
+const EXPERIENCE_LABELS = {
+  beginner: 'Beginner (Personal Interest)',
+  intermediate: 'Intermediate (Enthusiast)',
+  advanced: 'Advanced (Current Trainer)',
+};
+
+const COURSE_LABELS = {
+  cpt: 'Certified Personal Trainer',
+  nutrition: 'Elite Nutrition Coach',
+  master: 'Master Trainer Bundle',
+};
+
 const LeadForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -28,8 +42,28 @@ const LeadForm = () => {
   const onSubmit = async (data) => {
     setIsSubmitting(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      console.log('Form data:', data);
+      const payload = {
+        name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        city: data.city,
+        experience: EXPERIENCE_LABELS[data.experience] || data.experience,
+        course: COURSE_LABELS[data.courseInterest] || data.courseInterest,
+        message: data.message || '',
+      };
+      const response = await fetch(`${API_BASE_URL}/api/leads/submit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to submit form');
+      }
+
       setIsSuccess(true);
       reset();
       setTimeout(() => setIsSuccess(false), 5000);
